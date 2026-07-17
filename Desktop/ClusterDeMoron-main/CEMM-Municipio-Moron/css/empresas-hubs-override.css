@@ -1,0 +1,512 @@
+/* empresas-hubs-override.css - ESTILOS PROFESIONALES Y ANIMACIONES */
+
+/* =================== ANIMACIONES CLAVE =================== */
+
+@keyframes pulseShadow {
+    0% { box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 0 0 0 rgba(var(--red-rgb, 215, 0, 0), 0.3); }
+    70% { box-shadow: 0 6px 16px rgba(0,0,0,0.15), 0 0 0 4px rgba(var(--red-rgb, 215, 0, 0), 0); }
+    100% { box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 0 0 0 rgba(var(--red-rgb, 215, 0, 0), 0); }
+}
+@keyframes cardPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+
+/* ---------- Theme variables ---------- */
+:root {
+  --btn-primary-start: #ff3b3b;
+  --btn-primary-end: #b30000;
+  --btn-shadow: rgba(179,0,0,0.18);
+  --card-bg-light: #ffffff;
+  --card-text-light: #111111;
+  --shadow-hover: 0 12px 30px rgba(0,0,0,0.25); 
+  --shadow-card: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ---------- Card Base Styles ---------- */
+.empresa-card {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card); 
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.25s ease, border-color 0.25s ease; 
+}
+.empresa-card.visible { opacity: 1; transform: translateY(0); }
+
+.empresa-card:not(.is-open):hover {
+    transform: translateY(-4px) scale(1.01); 
+    box-shadow: var(--shadow-hover); 
+}
+
+.empresa-card.is-open { 
+  z-index: 100001 !important; 
+  opacity: 1 !important; 
+  transform: none !important; 
+  background: var(--card-bg) !important;
+  animation-name: fadeInOpen; 
+  animation-duration: 0.35s;
+}
+
+body.modal-open .empresa-card:not(.is-open) {
+  pointer-events: none !important;
+  user-select: none !important;
+  opacity: 0.1 !important; 
+}
+
+/* 🛑 SOLUCIÓN CRÍTICA DE SALTO DE PÁGINA: Solo bloquea el scroll. */
+body.modal-open {
+    overflow: hidden !important; 
+    /* Se eliminó position: fixed y coordenadas para evitar el salto de scroll. */
+}
+
+/* ✅ SOLUCIÓN CRÍTICA DE DIFUMINACIÓN: Asegura que los elementos fijos (header/footer) se vean debajo del backdrop (100000). */
+body.modal-open .site-header, 
+body.modal-open footer,
+body.modal-open #mini-menu { 
+    z-index: 99999 !important; /* Un nivel por debajo del backdrop */
+}
+
+
+.empresa-card * { color: var(--text-primary) !important; }
+
+/* Tipografía y colores en Dark Mode */
+body.dark-mode .empresa-card.is-open p, 
+body.dark-mode .empresa-card.is-open span,
+body.dark-mode .empresa-card.is-open .empresa-detalle p {
+  color: var(--text-secondary) !important;
+}
+body.dark-mode .empresa-card.is-open h3,
+body.dark-mode .empresa-card.is-open .empresa-detalle p strong {
+  color: var(--text-primary) !important;
+}
+
+/* === BUSCADOR EN MODO OSCURO (CORRECCIÓN CRÍTICA DE TEXTO) === */
+body.dark-mode #empSearch {
+    background: var(--card-bg) !important;
+    border-bottom: 1px solid var(--text-secondary) !important;
+    color: #ffffff !important; /* Texto tecleado blanco */
+}
+body.dark-mode #empSearch::placeholder {
+    color: var(--text-secondary) !important; /* Placeholder (ejemplo) claro */
+}
+/* =========================================================== */
+
+.filter-chip {
+    background: var(--card-bg) !important;
+    color: var(--text-secondary) !important;
+}
+body.dark-mode .filter-chip {
+    border-color: var(--card-bg) !important;
+    box-shadow: none !important;
+}
+.filter-chip.is-active {
+    /* Base activa: Color del texto es oscuro por defecto, a menos que se fuerce */
+    color: var(--card-text-light) !important; 
+}
+body.dark-mode .filter-chip.is-active {
+    background: linear-gradient(135deg, var(--red), #800000) !important;
+    color: #fff !important; /* Texto blanco en modo oscuro */
+    border-color: var(--red) !important;
+    box-shadow: 0 4px 12px rgba(255,59,59,0.2) !important;
+}
+
+/* ---------- Modal Header y Botones ---------- */
+.empresa-card.is-open .header-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important; 
+  justify-content: space-between !important;
+  gap: 20px !important; 
+  padding: 0 0 20px 0 !important;
+  margin-bottom: 20px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  position: relative !important;
+}
+body.dark-mode .empresa-card.is-open .header-card {
+    border-bottom: 1px solid var(--muted) !important;
+}
+
+/* Imagen del logo de la empresa */
+.empresa-card.is-open .empresa-image-small {
+  width: 120px !important; 
+  height: 120px !important; 
+  object-fit: contain !important;
+  border-radius: 12px !important;
+  background: var(--bg) !important;
+  border: 1px solid #ddd !important;
+  padding: 8px !important; 
+  flex: 0 0 auto !important;
+}
+
+/* Contenedor de botones alineado a la derecha */
+.empresa-card.is-open .header-actions {
+  display: flex !important;
+  align-items: flex-start !important; 
+  justify-content: flex-end !important;
+  gap: 15px !important; 
+  margin-top: 5px; 
+}
+
+/* Botón "Visitar página web" */
+.empresa-card.is-open .card-link {
+    display: inline-block !important;
+    padding: 10px 18px !important; 
+    background: linear-gradient(135deg, var(--btn-primary-start), var(--btn-primary-end)) !important; 
+    color: #fff !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important; 
+    box-shadow: 0 8px 20px var(--btn-shadow) !important; 
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    border: none !important; 
+}
+.empresa-card.is-open .card-link:hover { 
+  transform: translateY(-3px) scale(1.01) !important; 
+  box-shadow: 0 12px 28px rgba(var(--red-rgb, 215, 0, 0), 0.5) !important; 
+}
+
+/* Botón "Cerrar" */
+.empresa-card.is-open .btn-cerrar {
+  position: static !important;
+  padding: 10px 18px !important; 
+  border-radius: 8px !important;
+  border: 1px solid var(--muted) !important; 
+  background: transparent !important;
+  color: var(--text-secondary) !important; 
+  font-weight: 500 !important; 
+  cursor: pointer !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, border-color 0.2s ease !important;
+  flex: 0 1 auto !important;
+  margin: 0 !important;
+  box-shadow: none !important; 
+}
+.empresa-card.is-open .btn-cerrar:hover {
+  background: var(--red) !important;
+  color: #fff !important;
+  border-color: var(--red) !important; 
+  transform: translateY(-1px);
+}
+
+/* ---------- Modal Content & Tipografía ---------- */
+
+.empresa-card #open-card {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  padding: 24px !important; 
+  display: none;
+  box-sizing: border-box;
+}
+
+/* Título de Empresa */
+.empresa-card.is-open h3.overlay-title {
+    font-size: 1.8rem !important; 
+    font-weight: 800 !important; 
+    margin: 0 0 8px !important; 
+    line-height: 1.2 !important;
+    color: var(--text-primary) !important;
+}
+
+/* Descripción de Empresa */
+.empresa-card.is-open p.overlay-description {
+    font-size: 1.05rem !important; 
+    line-height: 1.6 !important; 
+    font-weight: 400 !important; 
+    margin-bottom: 20px !important;
+    color: var(--text-primary) !important; 
+    /* FIX: Alineamos el texto a la izquierda en la ventana modal */
+    text-align: left !important;
+}
+
+/* Estilos de las líneas de detalle */
+.empresa-card.is-open .empresa-detalle {
+    border-top: 1px solid var(--muted) !important;
+    padding-top: 15px !important;
+}
+.empresa-card.is-open .empresa-detalle p {
+    font-size: 0.95rem !important; 
+    line-height: 1.6 !important; 
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(var(--muted-rgb, 150, 150, 150), 0.2) !important; 
+    color: var(--text-secondary) !important;
+    /* FIX: Alineamos el detalle a la izquierda en la ventana modal */
+    text-align: left !important;
+}
+
+/* Labels de Detalle */
+.empresa-card.is-open .empresa-detalle p strong {
+    font-weight: 600 !important; 
+    color: var(--text-primary) !important; 
+    min-width: 140px !important; 
+    display: inline-block !important;
+    margin-right: 8px !important;
+}
+.empresa-card.is-open .empresa-detalle p a {
+    color: var(--red) !important;
+    text-decoration: underline !important;
+    font-weight: 500 !important;
+}
+
+
+#card-backdrop,
+.card-backdrop {
+  position: fixed;
+  inset: 0;
+  display: none; 
+  background: rgba(0,0,0,0.6); /* Color oscuro */
+  backdrop-filter: blur(6px); /* Efecto borroso */
+  -webkit-backdrop-filter: blur(6px); 
+  z-index: 100000 !important; /* Z-INDEX MÁXIMO FORZADO */
+  opacity: 0;
+  transition: opacity 0.3s ease !important;
+  pointer-events: none;
+}
+
+#card-backdrop.visible,
+.card-backdrop.visible {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px){
+    .empresa-card.is-open {
+        top: 6vh !important;
+        left: 4vw !important;
+        right: 4vw !important;
+        max-height: 88vh !important; 
+        overflow: auto !important;
+    }
+    .empresa-card.is-open .header-card {
+        flex-direction: column !important; 
+        align-items: center !important; 
+        gap: 15px !important;
+    }
+    .empresa-card.is-open .header-actions {
+        width: 100% !important; 
+        justify-content: space-between !important;
+    }
+    .empresa-card.is-open .card-link,
+    .empresa-card.is-open .btn-cerrar {
+        flex: 1 !important; 
+        text-align: center !important;
+    }
+}
+
+@media (min-width: 900px) {
+  .empresa-card.is-open {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(90vw, 750px) !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    z-index: 100001 !important; /* Z-INDEX MÁXIMO + 1 */
+    margin: 0 !important;
+  }
+}
+
+/* =================== FILTROS Y BÚSQUEDA (FIXED FOR DESKTOP/LIGHT MODE) =================== */
+
+/* Subtítulo "Conocé a las empresas..." (Frase) */
+.emp-head .about-text {
+    font-size: 1.15rem; /* Tamaño legible */
+    font-weight: 500;
+    color: var(--text-secondary) !important;
+    /* CAMBIO CLAVE: Alineación a la izquierda */
+    margin: 15px 0 25px 0 !important; /* Arriba/Abajo 15px y 25px, Izquierda/Derecha 0 */
+    max-width: 700px;
+    /* FIX CRÍTICO: Fuerza la alineación del subtítulo a la izquierda para que sea lineal */
+    text-align: left !important; 
+}
+
+
+.emp-controls { 
+  display: flex !important; 
+  /* CAMBIO CLAVE: Alineación a la izquierda */
+  align-items: flex-start; /* Alinea verticalmente los items a la izquierda */
+  gap: 8px; 
+}
+
+/* FIX CRÍTICO para Desktop/Modo Claro: Limitar el ancho del input y asegurar que los chips ocupen el espacio restante */
+@media (min-width: 601px) {
+    /* El contenedor del input (search-wrap) debe ser un porcentaje fijo y no expandirse */
+    .emp-controls .search-wrap {
+        flex: 0 0 320px !important; 
+        min-width: 320px !important;
+        max-width: 40% !important; 
+    }
+    /* Asegura que el contenedor de chips y el botón de limpiar ocupen todo el espacio restante */
+    .emp-controls .controls-right {
+        flex: 1 1 0% !important; 
+        display: flex !important; 
+        align-items: center;
+        gap: 8px; 
+        justify-content: flex-start !important; /* CAMBIO CLAVE: Alinea los chips a la izquierda en desktop */
+    }
+    /* Ajuste extra para asegurar que el input se adapte */
+    .emp-controls .search-wrap input#empSearch[type="search"] {
+        width: 100% !important; 
+        min-width: 0 !important; 
+    }
+}
+
+
+@media (max-width: 600px) {
+    .emp-controls { 
+      flex-direction: column !important;
+      align-items: stretch !important; 
+      gap: 8px !important; 
+      margin-bottom: 5px !important; 
+    }
+
+    .emp-controls .search-wrap,
+    .emp-controls .search-wrap input#empSearch[type="search"],
+    input#empSearch[type="search"],
+    #empSearch { 
+      flex: 1 1 100% !important; 
+      min-width: 100% !important; 
+      width: 100% !important;
+      padding: 0 !important; 
+      margin: 0 !important; 
+    }
+    
+    .emp-controls .search-wrap input#empSearch[type="search"],
+    #empSearch {
+        padding: 6px 10px !important; 
+    }
+    
+.chips {
+  flex-wrap: wrap !important;
+  /* CAMBIO CLAVE: Alinea los chips a la izquierda en móvil */
+  justify-content: flex-start !important; 
+}
+}
+
+.chips {
+    display: flex !important; /* CRÍTICO: Forzar visibilidad de los chips */
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.emp-controls .search-wrap { 
+  min-width: 320px !important;  
+}
+
+.emp-controls .search-wrap input#empSearch[type="search"],
+input#empSearch[type="search"],
+#empSearch {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 320px !important;   
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: var(--card-bg) !important; 
+    border-bottom: 1px solid var(--muted) !important; 
+    padding: 8px 10px !important;
+    border-radius: 4px !important; 
+    color: var(--text-primary) !important;
+    transition: all .3s ease;
+}
+#empSearch:focus {
+    border-color: var(--red) !important;
+    box-shadow: 0 0 0 3px rgba(var(--red-rgb, 215, 0, 0), 0.5); 
+}
+body.dark-mode #empSearch {
+    border-bottom: 1px solid var(--text-secondary) !important;
+    color: #ffffff !important; /* Texto tecleado blanco */
+}
+body.dark-mode #empSearch::placeholder {
+    color: var(--text-secondary) !important; /* Placeholder (ejemplo) claro */
+}
+
+.filter-chip,
+button.filter-chip {
+  --chip-bg: var(--card-bg); 
+  --chip-text: var(--text-secondary);
+  --chip-border: var(--muted);
+
+  appearance: none;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background .2s ease, border-color .2s ease, transform .1s ease, box-shadow .2s ease, color .2s ease;
+}
+
+.filter-chip:hover {
+  background: rgba(var(--red-rgb, 215, 0, 0), 0.1); 
+  border-color: var(--red);
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.filter-chip.active,
+.filter-chip.is-active,
+.filter-chip[aria-pressed="true"] {
+  /* Fondo activo siempre rojo */
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff !important; /* Blanco por defecto para asegurar legibilidad sobre fondo rojo */
+  box-shadow: 0 4px 12px rgba(var(--red-rgb, 215, 0, 0), 0.5); 
+  transform: scale(1.02);
+  animation: pulseShadow 1.5s infinite ease-out; 
+}
+/* FIX CRÍTICO: Sobreescribir el color blanco para el modo CLARO */
+body:not(.dark-mode) .filter-chip.active,
+body:not(.dark-mode) .filter-chip.is-active,
+body:not(.dark-mode) .filter-chip[aria-pressed="true"] {
+    /* El chip 'Todos los Rubros' en modo claro es especial: borde rojo, fondo blanco, texto rojo. */
+    background: transparent !important;
+    border: 2px solid var(--red) !important;
+    color: var(--red) !important; /* Texto rojo */
+    box-shadow: none !important;
+}
+body:not(.dark-mode) .filter-chip:not(.is-active):hover {
+     background: rgba(var(--red-rgb, 215, 0, 0), 0.1);
+}
+/* Aseguramos que la animación de hover funcione solo en el chip inactivo */
+.filter-chip.active:hover, .filter-chip.is-active:hover {
+    transform: scale(1.03);
+}
+
+.wrap-empresas .clear-filters,
+.clear-filters {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px; 
+    height: 38px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--muted);
+    box-shadow: none;
+    font-weight: 800;
+    line-height: 1;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+    cursor: pointer;
+}
+.wrap-empresas .clear-filters:hover,
+.clear-filters:hover {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    transform: rotate(90deg) scale(1.1); 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}

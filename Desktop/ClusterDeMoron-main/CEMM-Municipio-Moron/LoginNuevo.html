@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar sesión • CIM</title>
+  
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/mini-menu.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" /> 
+  <link rel="stylesheet" href="css/loader.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/hero-presentacion.css" />
+  <link rel="icon" href="img/favicon.JPG" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css" /> 
+  <link rel="stylesheet" href="login.css" />  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+<div id="mini-menu" class="mini-bar">
+  <button class="mini-toggle" aria-label="Abrir mini menú">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <nav class="mini-links">
+    <a href="index.html#presentacion" class="mini-link" aria-label="Volver al inicio">
+      <i class="fa-solid fa-house"></i>
+    </a>
+    <button id="mini-theme-toggle" class="mini-link" aria-label="Cambiar tema">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </nav>
+</div>
+
+
+  
+  <div id="app-loader" aria-live="polite" aria-label="Cargando sitio">
+  
+    <!-- Video de fondo -->
+    <video autoplay muted loop playsinline class="loader-video">
+      <source src="fondo.mp4" type="video/mp4">
+      <!-- Agregá otros formatos si tenés (webm, ogv) -->
+    </video>
+    <div class="loader-overlay"></div>
+  
+    <!-- Contenido encima -->
+    <div class="loader-box">
+          <span class="loader-logo">CLUSTER ENERGETICO Y MINERO DE MORON</span>
+  
+      <div class="loader-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+  
+      <div class="loader-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="loader-progress__bar"></div>
+      </div>
+  
+      <p class="loader-text"><span id="loader-perc">0</span>% • Cargando…</p>
+    </div>
+  </div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html#presentacion">
+      <img src="img/Logonuevo.png" alt="Clúster Industrial de Morón" class="brand-mark" />
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+
+    <nav id="main-nav" class="nav">
+      <a href="index.html#presentacion" class="nav-link">Presentación</a>
+      <a href="LoginNuevo.html" class="btn-cta">Vinculate</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+         <i class="fa-solid fa-sun"></i>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="video-background" aria-hidden="true">
+  <video autoplay muted loop playsinline poster="img/poster.jpg">
+    <source src="img/fondo.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+</div>
+
+<main class="auth-wrapper" role="main">
+  <section class="auth-card" aria-labelledby="login-title">
+    <div class="auth-head">
+      <img src="img/favicon.JPG" alt="" class="auth-logo">
+      <h1 id="login-title">Próximamente se implementará un CRM</h1>
+      <p class="auth-subtitle">Gracias por su paciencia</p>
+    </div>
+
+  </section>
+</main>
+
+<script>
+/* Loader seguro */
+(function(){
+  const loader = document.getElementById('app-loader');
+  const bar = document.querySelector('.loader-progress__bar');
+  const percLabel = document.getElementById('loader-perc');
+  if(!loader) return;
+
+  let target = 0, shown = 0;
+  const estTimer = setInterval(() => { target = Math.min(95, target + 5); }, 90);
+  window.addEventListener('load', () => { target = 100; });
+
+  (function tick(){
+    shown += (target - shown) * 0.14;
+    const pct = Math.round(shown);
+    if(bar) bar.style.width = pct + '%';
+    if(percLabel) percLabel.textContent = pct;
+    requestAnimationFrame(tick);
+  })();
+
+  setTimeout(() => {
+    clearInterval(estTimer);
+    target = 100;
+    loader.classList.add('hidden');
+    document.body.classList.add('is-ready');
+    setTimeout(() => loader.remove?.(), 550);
+  }, 1000);
+})();
+</script>
+
+<script>
+/* Script de manejo de la navegación móvil (nav-toggle) */
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('main-nav');
+  if (!btn || !nav) return;
+
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = '';
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    }
+  });
+});
+</script>
+
+
+<script>
+/* Script de manejo del Dark Mode (theme-toggle y mini-theme-toggle) */
+(function() {
+  const STORAGE_KEY = 'theme-preference';
+  const getTheme = () => localStorage.getItem(STORAGE_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const setTheme = (theme) => {
+    document.body.classList.remove('dark-mode', 'light-mode');
+    document.body.classList.add(theme === 'dark' ? 'dark-mode' : 'light-mode');
+    document.body.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE_KEY, theme);
+    updateToggleIcons(theme);
+  };
+
+  const updateToggleIcons = (theme) => {
+    const isDark = theme === 'dark';
+    const iconClass = isDark ? 'fa-sun' : 'fa-moon';
+    const label = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    
+    const toggles = document.querySelectorAll('#theme-toggle, #mini-theme-toggle');
+    
+    toggles.forEach(toggle => {
+        const icon = toggle.querySelector('i');
+        toggle.setAttribute('aria-label', label);
+        if (icon) {
+            icon.classList.remove('fa-sun', 'fa-moon');
+            icon.classList.add(iconClass);
+        }
+    });
+  };
+
+  const toggleTheme = () => {
+    const currentTheme = getTheme();
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+  };
+
+  // 1. Aplicar el tema al cargar
+  document.addEventListener('DOMContentLoaded', () => {
+    const initialTheme = getTheme();
+    // Forzar la clase inicial para que el CSS (dark-mode.css) pueda aplicar
+    document.body.classList.add(initialTheme === 'dark' ? 'dark-mode' : 'light-mode');
+    document.body.setAttribute('data-theme', initialTheme);
+    updateToggleIcons(initialTheme);
+  });
+
+  // 2. Escuchar el cambio en los botones de toggle
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#theme-toggle') || e.target.closest('#mini-theme-toggle')) {
+      toggleTheme();
+    }
+  });
+
+  // 3. Escuchar cambios del sistema (opcional, pero buena práctica)
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    // Solo actualiza si el usuario no ha forzado un tema
+    if (!localStorage.getItem(STORAGE_KEY)) {
+        setTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>

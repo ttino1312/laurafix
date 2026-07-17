@@ -1,0 +1,246 @@
+/* ===== Header ===== */
+.site-header{
+	position:sticky;
+	top:0;
+	z-index:10; /* Z-INDEX BAJO Y DEFINITIVO para que el modal lo cubra */
+	background:var(--red);
+	color:#fff;
+	box-shadow:var(--shadow);
+}
+.site-header .container{ 
+    height: 95px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    gap:16px; 
+}
+.brand{display:flex; align-items:center; gap:100px; color:#ffffff; text-decoration:none; font-weight:800; letter-spacing:.5px}
+.brand-mark{
+    height: 70px; 
+    width: auto; 
+    object-fit:contain; 
+    border-radius:10px
+}
+.brand-slogan {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 5px;
+  margin-left: 18px;
+  color: #feffff; 
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+.brand-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.brand-text{font-size:18px}
+.nav{display:flex; align-items:center; gap:20px}
+
+/* ===== Modificado: subrayado animado ===== */
+.site-header .nav .nav-link,
+.site-header .nav .nav-link:link,
+.site-header .nav .nav-link:visited{
+	color:#fff;
+	text-decoration:none !important;
+	font-weight:600;
+	font-size:18.5px;
+	opacity:.95;
+	position:relative;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 0% 2px;
+	transition: background-size .25s ease, opacity .2s ease;
+}
+.site-header .nav .nav-link:hover{
+	opacity:1;
+	background-size: 100% 2px;
+}
+.site-header .nav .nav-link.active,
+.site-header .nav .nav-link[aria-current="page"]{
+	background-size: 100% 2px;
+}
+/* ===== Fin mod ===== */
+
+.btn-cta{ background:#fff; color:var(--red); font-weight:800; padding:10px 14px; border-radius:999px; text-decoration:none; border:2px solid #fff; transition:.1s }
+.btn-cta:hover{transform:translateY(-1px); background:transparent; color:#fff}
+
+a:focus-visible, button:focus-visible{ outline:3px solid #fff; outline-offset:2px; border-radius:8px }
+.nav-toggle{ display:none; border:0; background:transparent; cursor:pointer; width:40px; height:40px; padding:8px; border-radius:8px;}
+.nav-toggle .bar{display:block; width:100%; height:2px; background:#fff; margin:5px 0}
+
+/* ======================================================= */
+/* === INICIO DE LA MODIFICACIÓN RESPONSIVE (PROFESIONAL) === */
+/* ======================================================= */
+
+@media (max-width: 880px){
+	
+	/* 1. Botón de hamburguesa visible y por encima de todo */
+	.nav-toggle{
+		display:block;
+		position: relative; /* Necesario para z-index */
+		z-index: 1001; /* Se asegura que esté SOBRE el menú overlay */
+	}
+	/* Transición suave para las barras */
+	.nav-toggle .bar{
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+	/* Animación a "X" cuando el menú está abierto (usando el aria-expanded del script) */
+	.nav-toggle[aria-expanded="true"] .bar:nth-child(1){
+		transform: rotate(45deg) translate(5px, 6px);
+	}
+	.nav-toggle[aria-expanded="true"] .bar:nth-child(2){
+		opacity: 0;
+	}
+	.nav-toggle[aria-expanded="true"] .bar:nth-child(3){
+		transform: rotate(-45deg) translate(5px, -6px);
+	}
+
+	/* 2. El Menú (NAV) se convierte en un Overlay Full-Screen */
+	.nav{
+		/* Posición fija para cubrir la pantalla */
+		position: fixed; 
+		inset: 0; /* Ocupa toda la pantalla (top, left, bottom, right = 0) */
+		
+		/* Fondo ROJO (tu pedido) */
+		background: var(--red); 
+		
+		/* Centrar el contenido */
+		display:flex; 
+		flex-direction:column;
+		justify-content: center; /* Centra verticalmente */
+		align-items: center; /* Centra horizontalmente */
+		text-align: center;
+		
+		gap: 20px; /* Espacio entre links */
+		padding: 24px;
+		
+		/* Z-index por debajo del botón "X" */
+		z-index: 1000; 
+
+		/* Animación de entrada/salida (deslizar desde arriba) */
+		transform: translateY(-100%);
+		opacity: 0;
+		pointer-events: none; /* No se puede clickear si está cerrado */
+		height: 100vh; /* Alto total de la pantalla */
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+
+	/* 3. Estado Abierto del Menú */
+	.nav.open{
+        transform: translateY(0); /* Vuelve a su posición */
+        opacity:1; 
+        pointer-events:auto; /* Se puede clickear */
+        display: flex !important; /* CRÍTICO: Forzar a mostrarse */
+    }
+
+	/* 4. Estilo de los links dentro del menú overlay */
+	.site-header .nav .nav-link,
+	.site-header .nav .nav-link:link,
+	.site-header .nav .nav-link:visited{
+		/* Color de texto BLANCO (tu pedido) */
+		color: #fff !important; 
+		font-size: 1.8rem; /* Tamaño grande y táctil */
+		font-weight: 700;
+		opacity: 0.8; /* Leve transparencia */
+		/* Quitar subrayados */
+		background-image: none !important;
+		background-size: 0 !important;
+		transition: color 0.2s ease, opacity 0.2s ease;
+	}
+	/* Hover/Active en el overlay */
+	.site-header .nav .nav-link:hover,
+	.site-header .nav .nav-link.active,
+	.site-header .nav .nav-link[aria-current="page"]{
+		color: #fff !important; /* Blanco sólido */
+		opacity: 1;
+		background-size: 0 !important;
+	}
+
+    /* 5. Botón "Vinculate" (CTA) en el overlay */
+	.btn-cta{
+		/* INVERTIDO: Fondo blanco, letra roja */
+		background: #fff; 
+		color: var(--red);
+		border-color: #fff;
+		padding: 12px 24px; /* Un poco más grande */
+		font-size: 1.2rem;
+		margin-top: 15px;
+		align-self: center; /* Asegura centrado en flex-column */
+	}
+	.btn-cta:hover{
+		/* Invertir colores en hover */
+		transform:translateY(-1px); 
+		background:transparent; 
+		color: #fff;
+		border-color: #fff;
+	}
+
+    /* 6. Botón de Tema en el overlay */
+    .nav .theme-toggle {
+		margin-top: 25px; /* Espacio extra */
+		background: transparent; /* Fondo transparente */
+		border-color: #fff; /* Borde blanco */
+		align-self: center; /* Asegura centrado en flex-column */
+    }
+    .nav .theme-toggle i {
+		color: #fff !important; /* Ícono blanco */
+    }
+    .nav .theme-toggle:hover {
+		background: #fff; /* Fondo blanco al pasar el mouse */
+		border-color: #fff;
+    }
+    .nav .theme-toggle:hover i {
+		color: var(--red) !important; /* Ícono rojo al pasar el mouse */
+    }
+}
+
+/* ======================================================= */
+/* === FIN DE LA MODIFICACIÓN RESPONSIVE === */
+/* ======================================================= */
+
+
+/* ===== Botón de cambio de tema - MODO CLARO ===== */
+.theme-toggle,
+#theme-toggle,
+#mini-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 2px solid white;
+  font-size: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+/* Ícono ROJO por defecto */
+.theme-toggle i,
+#theme-toggle i,
+#mini-theme-toggle i {
+  color: var(--red) !important;
+  font-size: 18px;
+}
+
+/* Hover: fondo rojo, ícono blanco */
+.theme-toggle:hover,
+#theme-toggle:hover,
+#mini-theme-toggle:hover {
+  background: var(--red);
+  border-color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4);
+}
+
+.theme-toggle:hover i,
+#theme-toggle:hover i,
+#mini-theme-toggle:hover i {
+  color: white !important;
+}

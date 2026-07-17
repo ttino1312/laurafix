@@ -1,0 +1,257 @@
+/*------------------------formulario------------------*/
+
+:root{
+    --red: #d70000;
+    --red-600: #d70000;
+    --text: #1b1b1b;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --radius: 10px;
+    --shadow: 0 8px 30px rgba(0,0,0,.08);
+    --shadow-focus: 0 0 0 4px rgba(240,28,36,.16);
+}
+
+/* ====== Sección contacto ====== */
+#contacto{
+    padding-block: clamp(24px, 5vw, 56px);
+}
+
+#contacto .container{
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+/* Layout: formulario + mapa */
+.contacto-flex{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 4vw, 36px);
+    /* FIX: Centrar verticalmente la imagen y el formulario */
+    align-items: center; 
+}
+
+@media (max-width: 900px){
+    .contacto-flex{
+        grid-template-columns: 1fr;
+    }
+    /* FIX: Reordenar para que la imagen (#contacto) quede arriba y el formulario (.formulario-contacto) abajo */
+    .formulario-contacto { 
+        order: 1; 
+    }
+    #contacto { 
+        order: -1; 
+    }
+}
+
+/* ====== Encabezado del formulario ====== */
+.formulario-contacto h2{
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-weight: 900;
+    margin: 0 0 8px;
+    color: var(--text-primary); /* Usa variable global */
+}
+
+.formulario-contacto p{
+    color: var(--text-secondary); /* Usa variable global */
+    margin-bottom: clamp(18px, 3vw, 24px);
+}
+
+
+/* Contenedor del Formulario (Efecto Tarjeta/Elevación) */
+.formulario-contacto form {
+    background: var(--card-bg); /* Usa variable global */
+    padding: clamp(24px, 4vw, 36px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow); /* Usa variable global */
+    border: 1px solid var(--border);
+}
+
+
+/* Agrupación de input */
+.form-group{ margin-bottom: 18px; }
+.form-group label{ 
+    display: block; 
+    font-size: 14px; 
+    font-weight: 700; 
+    margin-bottom: 6px; 
+    color: var(--text-primary); /* Usa variable global */
+    transition: color .2s ease;
+}
+
+
+/* Campos de texto */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-size: 15px;
+    height: 48px;
+    background: #fff;
+    color: var(--text-primary); /* Asegura color del texto del input */
+    transition: all .3s ease;
+}
+
+/* DARK MODE: Ajustes para inputs */
+body.dark-mode .formulario-contacto form {
+    border: 1px solid rgba(255,255,255,0.1);
+}
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background: var(--bg);
+    border-color: var(--muted);
+    color: var(--text-primary);
+}
+
+
+.form-group textarea{ min-height: 120px; resize: vertical; }
+.form-group ::placeholder{ color:var(--muted); } /* Usa muted para placeholder */
+
+/* Mejorar el estado de foco: más limpio y profesional */
+.form-group input:focus-visible,
+.form-group textarea:focus-visible{
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(var(--red-rgb, 240, 28, 36),.2); /* Usa var(--red-rgb) para sombra de foco */
+}
+
+.form-group:focus-within label{ color: var(--red); } 
+.form-group input:required:invalid:not(:placeholder-shown),
+.form-group textarea:required:invalid:not(:placeholder-shown){
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(var(--red-rgb, 240, 28, 36), 0.1);
+}
+
+.btn-enviar{
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--red);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    box-shadow: 0 4px 12px rgba(var(--red-rgb, 240, 28, 36),.3);
+}
+
+.btn-enviar:hover{
+    background-color: #b00000; /* Color fijo en hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(var(--red-rgb, 240, 28, 36),.4);
+}
+
+.mapa-wrap{
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow); /* Usa variable global */
+    overflow: hidden;
+}
+
+.mapa-wrap iframe{
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+}
+
+/* ==========================
+   CONTACTO — Ajustes de Imagen
+   ========================== */
+.contact-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow); /* Usa variable global */
+  background: var(--card-bg); /* Usa variable global */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Asegura que la imagen no se invierta en dark mode (Dark-mode.css lo maneja, pero por si acaso) */
+body.dark-mode .contact-card img { filter: none; }
+
+.contact-card img,
+.contact-image {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s ease;
+}
+
+.contact-card img:hover {
+  transform: scale(1.03);
+}
+
+/* CONTACTO — Imagen con más protagonismo */
+.contact-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow); /* Usa variable global */
+  background: var(--card-bg); /* Usa variable global */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-card img {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.contact-card img:hover {
+  transform: scale(1.05);
+}
+
+/* Mobile: que la imagen ocupe ancho completo */
+@media (max-width: 900px) {
+  .contact-card {
+    max-height: 300px;
+  }
+  .contact-card img {
+    max-height: 300px;
+    border-radius: var(--radius);
+  }
+}
+
+.contact-card {
+  /* FIX: Eliminada la regla que movía la tarjeta 150px hacia abajo */
+  transition: transform .25s ease;
+}
+
+/* Section escenario */
+.contacto-animada {
+  position: relative;
+  overflow: visible;
+}
+
+/* Imagen — movimiento suave */
+.contacto-animada .imagen-animada {
+  position: relative;
+  z-index: 3;
+  animation: moverImagenContacto 22s ease-in-out infinite;
+}
+
+@keyframes moverImagenContacto {
+  0%,100% { transform: translateY(-55px); }
+  50%     { transform: translateY(30px); }
+}
+
+/* Imagen */
+.contacto-animada .imagen-animada .contact-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+
+

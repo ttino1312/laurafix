@@ -1,0 +1,316 @@
+.filter-chip{
+	flex:0 0 auto;
+	height:34px;
+	padding:0 10px;
+	font-size:13px;
+}
+
+/* ===== EMPRESAS: Estilos base y cards cerradas ===== */
+
+/* 1) SOLO la card ABIERTA (Modal flotante) */
+#empresas .emp-card:has(.emp-body),
+#empresas .empresa-card:has(.emp-body){
+  background:var(--card-bg) !important; 
+  color:var(--text-primary) !important;
+}
+#empresas .emp-card:has(.emp-body) *,
+#empresas .empresa-card:has(.emp-body) *{
+  color:var(--text-primary) !important; 
+  -webkit-text-fill-color:var(--text-primary) !important;
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  text-shadow:none !important;
+}
+/* panel interno gris de datos -> fondo de card */
+#empresas .emp-card:has(.emp-body) :is(.emp-body,.emp-data,.emp-desc,.emp-info),
+#empresas .empresa-card:has(.emp-body) :is(.emp-body,.emp-data,.emp-desc,.emp-info){
+  background:var(--card-bg) !important; 
+  border:1px solid var(--muted) !important; 
+}
+/* botones dentro de la card abierta */
+#empresas .emp-card:has(.emp-body) :is(.btn,.button,button),
+#empresas .empresa-card:has(.emp-body) :is(.btn,.button,button){
+  background:var(--red) !important; color:#fff !important;
+}
+
+/* 2) Cards CERRADAS (grilla): NO activar overlay por defecto */
+#empresas .emp-card:not(:has(.emp-body))::before,
+#empresas .emp-card:not(:has(.emp-body))::after,
+#empresas .emp-card:not(:has(.emp-body)) :is(.overlay,.hover,.hover-layer,.mask,.shade,.bg-hover,.bg-overlay,.card-overlay){
+  background:transparent !important;
+  opacity:0 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  pointer-events:none !important;
+}
+/* y no les fuerces el color; que usen su estilo original */
+#empresas .emp-card:not(:has(.emp-body)) *,
+#empresas .empresa-card:not(:has(.emp-body)) *{
+  color:inherit !important;
+  -webkit-text-fill-color:inherit !important;
+}
+
+/* Base de la tarjeta abierta (se redefine en override.css para flotar) */
+.empresa-card.is-open {
+  display: block !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  background: var(--card-bg) !important; 
+  color: var(--text-primary) !important; 
+  padding: 24px;
+  min-height: auto;
+  overflow-y: auto;
+  border: 2px solid var(--muted); 
+  border-radius: 16px;
+  box-shadow: var(--shadow); 
+  animation: fadeInOpen .35s ease-out;
+}
+
+.empresa-card.is-open #open-card {
+  display: block !important;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  animation: slideOpen .4s ease;
+}
+
+.empresa-card.is-open #closed-card {
+  display: none !important;
+}
+
+.empresa-card.is-open .overlay {
+  display: none !important;
+}
+
+.empresa-card.is-open h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 10px 0 4px;
+  color: var(--text-primary) !important; 
+}
+
+.empresa-card.is-open p,
+.empresa-card.is-open strong,
+.empresa-card.is-open span {
+  color: var(--text-secondary) !important; 
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.empresa-card.is-open .empresa-detalle p {
+  margin: 4px 0;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--muted); 
+}
+/* ... (resto del detalle se mantiene) ... */
+
+/* Grid y Card General (No modal) */
+#empGrid.empresas-grid { 
+  position: relative; 
+  z-index: 1; 
+  margin-top: 40px; /* Aumento la separación con los filtros */
+}
+
+/* Forzar que no existan overlays encima */
+#empGrid .empresa-card.is-open .overlay,
+#empGrid .empresa-card.is-open .hover,
+.empresas-grid .empresa-card.is-open .card-overlay {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* El panel abierto debe mostrarse como una sola caja limpia */
+.empresa-card.is-open #open-card {
+  display: block !important;
+  width: 100% !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Evitar que los sub-bloques muestren su propio fondo redondeado */
+.empresa-card.is-open .drawer-block,
+.empresa-card.is-open .card-body,
+.empresa-card.is-open .emp-body,
+.empresa-card.is-open .emp-data,
+.empresa-card.is-open .emp-desc,
+.empresa-card.is-open .emp-info,
+.empresa-card.is-open .empresa-detalle {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Cabecera y logo */
+.empresa-card.is-open .header-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px solid var(--muted) !important; 
+  margin-bottom: 12px !important;
+  position: relative !important;
+}
+
+.empresa-card.is-open .empresa-image,
+.empresa-card.is-open .empresa-image--logo {
+  width: 84px !important;
+  height: 84px !important;
+  object-fit: contain !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--muted) !important; 
+  background: var(--bg) !important; 
+  padding: 6px !important;
+  flex: 0 0 auto !important;
+}
+
+/* Ajuste para el botón cerrar (siempre visible en la esquina superior derecha) */
+.empresa-card.is-open .btn-cerrar {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 12px !important;
+  background: var(--card-bg) !important; 
+  border: 1px solid var(--muted) !important; 
+  color: var(--text-primary) !important; 
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  z-index: 10001 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08) !important;
+}
+.empresa-card.is-open .btn-cerrar:hover {
+  background: var(--red) !important;
+  color: #fff !important;
+  border-color: var(--red) !important;
+}
+
+/* Tipografía y bloques de texto */
+.empresa-card.is-open .overlay-description,
+.empresa-card.is-open p,
+.empresa-card.is-open .empresa-detalle p {
+  color: var(--text-secondary) !important; 
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  margin: 6px 0 !important;
+}
+
+/* Formato de los pares label:valor */
+.empresa-card.is-open .empresa-detalle p strong {
+  display: inline-block;
+  min-width: 110px;
+  color: var(--text-primary) !important; 
+  font-weight: 800;
+}
+
+/* Botón de visitar web */
+.empresa-card.is-open .card-link {
+  display: inline-block !important;
+  margin-top: 12px !important;
+  padding: 10px 16px !important;
+  background: var(--red) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(215,0,0,0.18) !important;
+}
+
+/* Cards cerradas mantienen tamaño compacto */
+.empresa-card:not(.is-open) { height: 220px !important; }
+
+/* Card appearance: modern, clean (AJUSTADO: CENTRADO) */
+.empresa-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* CENTRA VERTICALMENTE */
+  align-items: center;     /* CENTRA HORIZONTALMENTE */
+  padding: 22px;
+  min-height: 180px;
+  background: var(--card-bg); 
+  border-radius: var(--radius);
+  box-shadow: var(--shadow); 
+  border: 1px solid rgba(15,23,42,0.04);
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* Logo handling (AJUSTADO: CENTRADO) */
+.empresa-card #closed-card { 
+    width:100%; 
+    height:100%; 
+    display:flex; 
+    flex-direction: column; 
+    align-items:center; 
+    justify-content:center; 
+    padding: 10px;
+}
+.empresa-image { max-width: 140px; max-height: 120px; width:auto; height:auto; object-fit:contain; display:block; margin: 0 auto; }
+
+/* Overlay de Nombre (Muestra Nombre y Categoría al pasar el mouse) */
+.overlay { 
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(var(--red-rgb, 215, 0, 0), 0.9); /* Overlay semi-transparente rojo */
+    color: #fff; 
+    padding: 15px;
+    opacity: 0; 
+    transition: opacity .28s ease; 
+    pointer-events: none; 
+}
+.empresa-card:hover .overlay { 
+    opacity: 1; 
+    pointer-events: auto;
+}
+
+/* Estilos de texto dentro del overlay (FINAL FIX) */
+.overlay-title { 
+    font-size: 1.3rem; /* Más grande */
+    font-weight: 900; 
+    color: #fff !important; /* FIX: Forzar blanco */
+    margin-bottom: 5px;
+    text-align: center;
+    line-height: 1.2;
+}
+.overlay-description { 
+    color: #fff !important; /* FIX: Forzar blanco */
+    font-size: 0.9rem; /* Tamaño adecuado */
+    line-height: 1.2; 
+    text-align: center;
+    max-width: 90%; /* Limita el ancho para evitar cortes feos */
+}
+
+
+/* Titles (se mantienen para el estado normal) */
+.empresa-card h3 { 
+    font-size: 1.05rem; 
+    font-weight: 900; 
+    margin: 8px 0 6px; 
+    letter-spacing: 0.4px; 
+    color: var(--text-primary);
+}
+.empresa-card p { 
+    color: var(--text-secondary);
+    font-size: 0.95rem; 
+    line-height:1.45; 
+    margin:0; 
+}
+/* ... (el resto de media queries se mantiene) ... */

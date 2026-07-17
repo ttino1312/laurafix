@@ -1,0 +1,12 @@
+.site-footer {
+    background: var(--red); 
+    color: #fff; 
+    padding: 20px 0; 
+    text-align: center; 
+    z-index: 0; /* Asegura un z-index bajo para ser cubierto */
+}
+
+.site-footer .copyright {
+    font-weight: bold; 
+    font-size: 1.1em; 
+}
